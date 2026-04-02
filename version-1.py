@@ -1,5 +1,6 @@
 import ffmpeg
 import os
+import time
 
 input_file = "save_videos/video.mp4"
 output_dir = "cuts"
@@ -7,6 +8,7 @@ segment_time = 10
 
 os.makedirs(output_dir, exist_ok=True)
 
+start_time = time.time()
 (
     ffmpeg
     .input(input_file)
@@ -19,3 +21,7 @@ os.makedirs(output_dir, exist_ok=True)
     )
     .run()
 )
+
+end_time = time.time()
+elapsed_time = end_time - start_time
+print(f"Bajarilish vaqti: {elapsed_time:.2f} sekund")
